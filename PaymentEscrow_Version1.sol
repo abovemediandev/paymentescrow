@@ -571,7 +571,7 @@ contract PaymentEscrow_Version1 is Context {
     // An alternative to makePurchase that handles the user's approval and purchase in one step
     function makePurchaseWithPermit(address _seller, uint256 _uniqueCode, uint256 _purchaseSize, uint256 _disputeWindow, address _arbitrator, uint256 _quoteExpiration, uint8 permitV, bytes32 permitR, bytes32 permitS) external {
         PermitToken token = PermitToken(tradeCurrencyAddress);
-        token.permit(_msgSender(), address(this), _purchaseSize, _quoteExpiration, permitV, permitR, permitS);
+        try token.permit(_msgSender(), address(this), _purchaseSize, _quoteExpiration, permitV, permitR, permitS) {} catch {}
         makePurchase(_seller, _uniqueCode, _purchaseSize, _disputeWindow, _arbitrator, _quoteExpiration);
     }
 
